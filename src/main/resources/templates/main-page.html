@@ -1,215 +1,191 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ToDo List. Your daily focus</title>
-  <link href="/resources/css/main-page.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List. Your daily focus</title>
+    <link href="/css/main-page.css" rel="stylesheet">
 </head>
 <body>
 <div class="page-wrapper">
-  <main class="container">
+    <main class="container">
 
-    <header class="header-container">
-      <div class="header__text">
-        <div class="header__eyebrow">
-          <span class="status-dot"></span>
-          YOUR PERSONAL SPACE
-        </div>
-        <h2>ToDo<span class="title-accent">.</span></h2>
-        <p class="header__subtitle">Make space for what matters.</p>
-      </div>
+        <header class="header-container">
+            <div class="header__text">
+                <div class="header__eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL SPACE
+                </div>
+                <h2>ToDo<span class="title-accent">.</span></h2>
+                <p class="header__subtitle">Make space for what matters.</p>
+            </div>
 
-      <div class="header__statistics">
-        <div class="statistics-card">
-                    <span class="statistics-card__number">
-                      ${numberOfActiveRecords}
+            <div class="header__statistics">
+                <div class="statistics-card">
+                    <span class="statistics-card__number" th:text="${numberOfActiveRecords}">
                     </span>
-          <span class="statistics-card__label">left to do</span>
-        </div>
-        <div class="statistics-divider"></div>
-        <div class="statistics-card">
-                    <span class="statistics-card__number statistics-card__number_done">
-                      ${numberOfDoneRecords}
+                    <span class="statistics-card__label">left to do</span>
+                </div>
+                <div class="statistics-divider"></div>
+                <div class="statistics-card">
+                    <span
+                            class="statistics-card__number statistics-card__number_done"
+                            th:text="${numberOfDoneRecords}">
                     </span>
-          <span class="statistics-card__label">completed</span>
-        </div>
-      </div>
-    </header>
+                    <span class="statistics-card__label">completed</span>
+                </div>
+            </div>
+        </header>
 
-    <!-- Progress -->
-    <section class="progress-section">
-      <div class="progress-section__text">
-        <span>YOUR DAILY PROGRESS</span>
-        <span class="progress-section__hint">One step at a time ✦</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-track__fill"></div>
-      </div>
-    </section>
+        <!-- Progress -->
+        <section class="progress-section">
+            <div class="progress-section__text">
+                <span>YOUR DAILY PROGRESS</span>
+                <span class="progress-section__hint">One step at a time ✦</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-track__fill"></div>
+            </div>
+        </section>
 
-    <!-- Filters -->
-    <section class="filter-container">
-      <form action="/home" method="get" class="filter-form">
-        <div class="filter-form__input">
-          <input type="radio"
-                 id="filter-form__status_all"
-                 name="filter"
-                 value="all"
-                  ${empty param.filter or  (fn:toLowerCase(param.filter) != 'done' and
-                          fn:toLowerCase(param.filter) != 'active') ? 'checked' : ''}
-          >
-          <label for="filter-form__status_all">All tasks</label>
-        </div>
-
-        <div class="filter-form__input">
-          <input type="radio"
-                 id="filter-form__status_active"
-                 name="filter"
-                 value="active"
-          ${fn:toLowerCase(param.filter) == 'active' ? 'checked' : ''}>
-          <label for="filter-form__status_active">In progress</label>
-        </div>
-
-        <div class="filter-form__input">
-          <input type="radio"
-                 id="filter-form__status_done"
-                 name="filter"
-                 value="done"
-          ${fn:toLowerCase(param.filter) == 'done' ? 'checked' : ''}>
-          <label for="filter-form__status_done">Completed</label>
-        </div>
-
-        <button type="submit" class="filter-form__button">
-          Apply filter
-          <span aria-hidden="true">↗</span>
-        </button>
-      </form>
-    </section>
-
-    <!-- Tasks -->
-    <section class="records-section">
-      <div class="records-section__heading">
-        <h3>Your tasks</h3>
-        <span class="records-section__badge">DAILY LIST</span>
-      </div>
-
-      <div class="records-container">
-
-       <c:choose>
-          <c:when test="${not empty records}">
-            <c:forEach items = "${records}" var = "record">
-              <div class="record">
-                <div class="record__marker">
-                  <span class="record__marker-icon"></span>
+        <!-- Filters -->
+        <section class="filter-container">
+            <form th:with="filter=${#strings.toLowerCase(param.filter)}" action="/home" method="get"
+                  class="filter-form">
+                <div class="filter-form__input">
+                    <input type="radio"
+                           id="filter-form__status_all"
+                           name="filter"
+                           value="all"
+                           th:checked="${ filter != 'done' and filter != 'active'}"
+                    >
+                    <label for="filter-form__status_all">All tasks</label>
                 </div>
 
-                <div class= "record__title">
-                  <span class=${record.status=='DONE'?'record__title_strikethrough':''}>${record.title}</span>
+                <div class="filter-form__input">
+                    <input type="radio"
+                           id="filter-form__status_active"
+                           name="filter"
+                           value="active"
+                           th:checked="${filter == 'active'}"
+                    >
+                    <label for="filter-form__status_active">In progress</label>
                 </div>
 
-                <div class="record__controls">
-                  <c:if test="${record.status!='DONE'}">
-                    <form action="/make-record-done" method="post" class="record__controls-form">
-                      <input type="hidden" name="id" value="${record.id}"/>
-                      <input type="hidden" name="filter" value="${fn:toLowerCase(param.filter)}"/>
-                      <button type="submit"
-                              class="button_type_approve"
-                              aria-label="Complete Take a shower"
-                              title="Complete task">
-                        <svg width="17" height="17"
-                             viewBox="0 0 24 24"
-                             aria-hidden="true">
-                          <path d="M5 12.5L10 17L19 7"
-                                stroke="currentColor"
-                                stroke-width="2.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"></path>
-                        </svg>
-                      </button>
-                    </form>
-                  </c:if>
-
-                  <form action="/delete-record" method="post" class="record__controls-form">
-                    <input type="hidden" name="id" value="${record.id}"/>
-                    <input type="hidden" name="filter" value="${fn:toLowerCase(param.filter)}"/>
-                    <button type="submit"
-                            class="button_type_close"
-                            aria-label="Delete Take a shower"
-                            title="Delete task">
-                      <svg width="20" height="20"
-                           viewBox="0 0 24 24"
-                           aria-hidden="true">
-                        <path d="M7 7L17 17M17 7L7 17"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"></path>
-                      </svg>
-                    </button>
-                  </form>
+                <div class="filter-form__input">
+                    <input type="radio"
+                           id="filter-form__status_done"
+                           name="filter"
+                           value="done"
+                           th:checked="${filter == 'done'}"
+                    >
+                    <label for="filter-form__status_done">Completed</label>
                 </div>
-              </div>
-            </c:forEach>
-          </c:when>
-         <c:otherwise>
-           <c:choose>
-             <c:when test="${fn:toLowerCase(param.filter) == 'active'}">
-               <div class="hint">
-                 <span>There are no "In Progress" tasks!</span>
-               </div>
-             </c:when>
-             <c:when test="${fn:toLowerCase(param.filter) == 'done'}">
-               <div class="hint">
-                 <span>There are no "Completed" tasks!</span>
-               </div>
-             </c:when>
-             <c:otherwise>
-               <div class="hint">
-                 <span>There are not tasks!</span>
-               </div>
-             </c:otherwise>
-           </c:choose>
 
-         </c:otherwise>
-       </c:choose>
+                <button type="submit" class="filter-form__button">
+                    Apply filter
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </form>
+        </section>
 
-      </div>
-    </section>
+        <!-- Tasks -->
+        <section class="records-section">
+            <div class="records-section__heading">
+                <h3>Your tasks</h3>
+                <span class="records-section__badge">DAILY LIST</span>
+            </div>
 
-    <section class="management-container">
-      <div class="management-container__heading">
-        <span class="management-container__icon">＋</span>
-        <div>
-          <h3>Something on your mind?</h3>
-          <p>Add it to your list and clear your head.</p>
-        </div>
-      </div>
+            <div th:with="isRecordsEmpty=${records == null or records.isEmpty()}" class="records-container">
 
-      <form action="/add-record" method="post" class="management-form">
-        <input type="text"
-               name="title"
-               placeholder="Write down your next task..."
-               class="management-form__input"
-               aria-label="New task title"
-               autocomplete="off">
+                <div th:if="${isRecordsEmpty}" th:switch="${#strings.toLowerCase(param.filter)}" class="hint">
+                    <span th:case="'active'">There are no "In Progress" tasks!</span>
+                    <span th:case="'done'">There are no done tasks!</span>
+                    <span th:case="*">There are no tasks at all, try to add new one</span>
+                </div>
+                <div th:if="${!isRecordsEmpty}" th:each="record: ${records}" class="record">
+                    <div class="record__marker">
+                        <span class="record__marker-icon"></span>
+                    </div>
 
-        <button type="submit" class="management-form__button">
-          <span>Add task</span>
-          <span class="management-form__button-icon"
-                aria-hidden="true">↗</span>
-        </button>
-      </form>
-    </section>
+                    <div class="record__title">
+                        <span th:text="${record.title}" th:classappend="${record.status.name() == 'DONE' ? 'record__title_strikethrough' : ''}"></span>
+                    </div>
 
-    <footer class="page-footer">
-      <span>SMALL STEPS. BIG CHANGES.</span>
-      <span>DESIGNED FOR YOUR FOCUS <span class="footer-star">✦</span></span>
-    </footer>
+                    <div class="record__controls">
+                            <form th:if="${record.status.name() == 'ACTIVE'}" action="/make-record-done" method="post" class="record__controls-form">
+                                <input th:value="${record.id}" type="hidden" name="id"/>
+                                <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter"/>
+                                <button type="submit"
+                                        class="button_type_approve"
+                                        aria-label="Complete Take a shower"
+                                        title="Complete task">
+                                    <svg width="17" height="17"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <path d="M5 12.5L10 17L19 7"
+                                              stroke="currentColor"
+                                              stroke-width="2.5"
+                                              stroke-linecap="round"
+                                              stroke-linejoin="round"></path>
+                                    </svg>
+                                </button>
+                            </form>
 
-  </main>
+                        <form action="/delete-record" method="post" class="record__controls-form">
+                            <input th:value="${record.id}" type="hidden" name="id"/>
+                            <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter"/>
+                            <button type="submit"
+                                    class="button_type_close"
+                                    aria-label="Delete Take a shower"
+                                    title="Delete task">
+                                <svg width="20" height="20"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+                                    <path d="M7 7L17 17M17 7L7 17"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round"></path>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="management-container">
+            <div class="management-container__heading">
+                <span class="management-container__icon">＋</span>
+                <div>
+                    <h3>Something on your mind?</h3>
+                    <p>Add it to your list and clear your head.</p>
+                </div>
+            </div>
+
+            <form action="/add-record" method="post" class="management-form">
+                <input type="text"
+                       name="title"
+                       placeholder="Write down your next task..."
+                       class="management-form__input"
+                       aria-label="New task title"
+                       autocomplete="off">
+
+                <button type="submit" class="management-form__button">
+                    <span>Add task</span>
+                    <span class="management-form__button-icon"
+                          aria-hidden="true">↗</span>
+                </button>
+            </form>
+        </section>
+
+        <footer class="page-footer">
+            <span>SMALL STEPS. BIG CHANGES.</span>
+            <span>DESIGNED FOR YOUR FOCUS <span class="footer-star">✦</span></span>
+        </footer>
+
+    </main>
 </div>
 </body>
 </html>
