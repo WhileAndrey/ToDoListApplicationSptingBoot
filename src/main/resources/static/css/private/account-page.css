@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -23,6 +24,10 @@
     --transition: 180ms ease;
 }
 
+/* ==============================
+   RESET
+============================== */
+
 * {
     box-sizing: border-box;
 }
@@ -30,12 +35,20 @@
 body {
     margin: 0;
     min-height: 100vh;
+
     background:
-            radial-gradient(ellipse at 15% 10%,
-            rgba(104, 91, 205, 0.17), transparent 38%),
-            radial-gradient(ellipse at 90% 85%,
-            rgba(61, 117, 196, 0.12), transparent 35%),
+            radial-gradient(
+                    ellipse at 15% 10%,
+                    rgba(104, 91, 205, 0.17),
+                    transparent 38%
+            ),
+            radial-gradient(
+                    ellipse at 90% 85%,
+                    rgba(61, 117, 196, 0.12),
+                    transparent 35%
+            ),
             var(--background);
+
     color: var(--text-primary);
     font-family: 'DM Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -56,8 +69,10 @@ button {
     align-items: center;
     justify-content: center;
     gap: 9px;
+
     border: none;
     cursor: pointer;
+
     transition:
             background var(--transition),
             color var(--transition),
@@ -73,44 +88,72 @@ label:focus-visible {
     outline-offset: 4px;
 }
 
-label:hover,
-input[type="radio"]:hover {
-    cursor: pointer;
-}
-
-/* Page layout */
+/* ==============================
+   PAGE LAYOUT
+============================== */
 
 .page-wrapper {
     display: flex;
     justify-content: center;
     align-items: flex-start;
+
     min-height: 100vh;
     padding: 64px 24px;
 }
 
 .container {
-    width: 100%;
-    max-width: 700px;
-    padding: 38px;
+    position: relative;
     overflow: hidden;
-    background: rgba(19, 24, 39, 0.92);
+
+    width: 100%;
+    max-width: 760px;
+    padding: 40px;
+
+    background: rgba(19, 24, 39, 0.94);
+
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 26px;
+
     box-shadow:
             0 30px 100px rgba(0, 0, 0, 0.38),
             inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
     backdrop-filter: blur(20px);
+
     animation: page-appear 500ms ease both;
 }
 
-/* Header */
+/* Decorative top line */
+
+.container::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+            90deg,
+            var(--accent),
+            var(--accent-blue),
+            var(--accent)
+    );
+}
+
+/* ==============================
+   HEADER
+============================== */
 
 .header-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: 30px;
+
+    margin-bottom: 32px;
 }
 
 .header__text {
@@ -121,8 +164,11 @@ input[type="radio"]:hover {
     display: flex;
     align-items: center;
     gap: 9px;
+
     margin-bottom: 13px;
+
     color: var(--text-secondary);
+
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -132,13 +178,16 @@ input[type="radio"]:hover {
     width: 7px;
     height: 7px;
     flex-shrink: 0;
+
     background: var(--success);
     border-radius: 50%;
+
     box-shadow: 0 0 12px rgba(102, 217, 165, 0.7);
 }
 
 .header__text h2 {
     margin: 0;
+
     font-family: 'Manrope', sans-serif;
     font-size: clamp(38px, 7vw, 52px);
     font-weight: 800;
@@ -152,36 +201,54 @@ input[type="radio"]:hover {
 
 .header__subtitle {
     margin: 10px 0 0;
+
     color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.5;
 }
 
-/* Statistics */
+/* ==============================
+   STATISTICS
+============================== */
 
 .header__statistics {
     display: flex;
     align-items: center;
-    gap: 17px;
-    padding: 17px 19px;
+    gap: 20px;
+
+    padding: 19px 21px;
+
     background: rgba(255, 255, 255, 0.035);
+
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 17px;
+
+    transition:
+            background var(--transition),
+            border-color var(--transition);
+}
+
+.header__statistics:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(155, 138, 255, 0.2);
 }
 
 .statistics-card {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    min-width: 52px;
+    gap: 6px;
+
+    min-width: 58px;
 }
 
 .statistics-card__number {
     color: var(--accent-light);
+
     font-family: 'Manrope', sans-serif;
-    font-size: 27px;
+    font-size: 29px;
     font-weight: 800;
     line-height: 1;
+
     font-variant-numeric: tabular-nums;
 }
 
@@ -191,28 +258,35 @@ input[type="radio"]:hover {
 
 .statistics-card__label {
     color: var(--text-secondary);
+
     font-size: 11px;
+    font-weight: 500;
     white-space: nowrap;
 }
 
 .statistics-divider {
     width: 1px;
-    height: 38px;
+    height: 40px;
+
     background: var(--border);
 }
 
-/* Daily progress */
+/* ==============================
+   DAILY PROGRESS
+============================== */
 
 .progress-section {
-    margin-bottom: 30px;
-    padding: 17px 18px;
+    margin-bottom: 32px;
+    padding: 19px 20px;
+
     background: linear-gradient(
             110deg,
             rgba(155, 138, 255, 0.09),
             rgba(113, 167, 255, 0.035)
     );
+
     border: 1px solid rgba(155, 138, 255, 0.13);
-    border-radius: 15px;
+    border-radius: 16px;
 }
 
 .progress-section__text {
@@ -220,8 +294,11 @@ input[type="radio"]:hover {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 13px;
+
+    margin-bottom: 15px;
+
     color: var(--text-secondary);
+
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.1px;
@@ -229,14 +306,16 @@ input[type="radio"]:hover {
 
 .progress-section__hint {
     color: var(--accent-light);
+
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0;
 }
 
 .progress-track {
-    height: 5px;
+    height: 6px;
     overflow: hidden;
+
     background: rgba(255, 255, 255, 0.07);
     border-radius: 20px;
 }
@@ -244,48 +323,72 @@ input[type="radio"]:hover {
 .progress-track__fill {
     width: 33.333%;
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+
+    background: linear-gradient(
+            90deg,
+            var(--accent),
+            var(--accent-blue)
+    );
+
     border-radius: inherit;
+
     box-shadow: 0 0 12px rgba(155, 138, 255, 0.4);
+
     animation: progress-appear 800ms ease both;
 }
 
-/* Filters */
+/* ==============================
+   FILTERS
+============================== */
 
 .filter-container {
-    margin-bottom: 29px;
+    margin-bottom: 32px;
 }
 
 .filter-form {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     flex-wrap: wrap;
+
     margin: 0;
 }
 
 .filter-form__input {
     position: relative;
+
     padding: 0;
+
     border: 1px solid transparent;
     border-radius: 10px;
-    transition: background var(--transition);
+
+    transition:
+            background var(--transition),
+            border-color var(--transition);
 }
 
 .filter-form__input input[type="radio"] {
     position: absolute;
+
     width: 1px;
     height: 1px;
+
     opacity: 0;
 }
 
 .filter-form__input label {
     display: block;
-    padding: 10px 13px;
+
+    padding: 11px 14px;
+
     color: var(--text-secondary);
+
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
+
+    cursor: pointer;
+
     transition:
             background var(--transition),
             color var(--transition);
@@ -316,15 +419,22 @@ input[type="radio"]:hover {
 
 button:not(.button_type_close):not(.button_type_approve) {
     color: #fff;
-    background: linear-gradient(135deg, #8170e9, #6c8be8);
+
+    background: linear-gradient(
+            135deg,
+            #8170e9,
+            #6c8be8
+    );
+
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
+
     font-size: 12px;
     font-weight: 700;
 }
 
 .filter-form__button {
-    padding: 10px 13px;
+    padding: 11px 15px;
 }
 
 button:not(.button_type_close):not(.button_type_approve):hover {
@@ -332,9 +442,12 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     transform: translateY(-1px);
 }
 
+/* ==============================
+   RECORDS SECTION
+============================== */
 
 .records-section {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
 }
 
 .records-section__heading {
@@ -342,44 +455,62 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 14px;
+
+    margin-bottom: 15px;
 }
 
 .records-section__heading h3,
 .management-container__heading h3 {
     margin: 0;
+
     color: var(--text-primary);
+
     font-family: 'Manrope', sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
 }
 
 .records-section__badge {
-    padding: 6px 9px;
+    padding: 6px 10px;
+
     color: var(--text-muted);
     background: rgba(255, 255, 255, 0.035);
+
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 7px;
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
+/* Records container */
+
 .records-container {
     overflow: hidden;
+
     background: rgba(255, 255, 255, 0.018);
+
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 16px;
 }
+
+/* Individual record */
 
 .record {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
+
     min-width: 0;
-    padding: 16px 17px;
+    padding: 17px 18px;
+
     border-bottom: 1px solid var(--border);
-    transition: background var(--transition);
+
+    transition:
+            background var(--transition),
+            padding var(--transition);
+
     animation: record-appear 350ms ease both;
 }
 
@@ -399,24 +530,34 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     background: rgba(255, 255, 255, 0.035);
 }
 
+/* Task marker */
+
 .record__marker {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 19px;
-    height: 19px;
+
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
+
     border: 1.5px solid rgba(155, 138, 255, 0.65);
     border-radius: 7px;
-    transition: background var(--transition), border-color var(--transition);
+
+    transition:
+            background var(--transition),
+            border-color var(--transition);
 }
 
 .record__marker-icon {
     width: 5px;
     height: 5px;
+
     background: var(--accent);
     border-radius: 2px;
+
     opacity: 0;
+
     transition: opacity var(--transition);
 }
 
@@ -424,49 +565,43 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     opacity: 1;
 }
 
+/* Task title */
+
 .record__title {
     display: flex;
     align-items: center;
+
     flex: 1;
     min-width: 0;
 }
 
 .record__title span {
     overflow-wrap: anywhere;
+
     color: #e4e7f4;
+
     font-size: 14px;
     font-weight: 500;
     line-height: 1.5;
+
     transition: color var(--transition);
 }
 
 .record__title_strikethrough {
     color: var(--text-muted) !important;
+
     text-decoration: line-through;
     text-decoration-color: #727b94;
     text-decoration-thickness: 1.5px;
 }
 
-.record_done .record__marker {
-    background: var(--success-bg);
-    border-color: rgba(102, 217, 165, 0.45);
-}
-
-.record_done .record__marker-icon {
-    width: 7px;
-    height: 4px;
-    background: transparent;
-    border-left: 1.5px solid var(--success);
-    border-bottom: 1.5px solid var(--success);
-    border-radius: 0;
-    opacity: 1;
-    transform: rotate(-45deg) translate(1px, -1px);
-}
+/* Record controls */
 
 .record__controls {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
+
     margin-left: auto;
 }
 
@@ -480,9 +615,11 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
+
+    width: 36px;
+    height: 36px;
     padding: 0;
+
     border: 1px solid transparent;
     border-radius: 10px;
 }
@@ -490,12 +627,14 @@ button:not(.button_type_close):not(.button_type_approve):hover {
 .button_type_approve {
     color: var(--success);
     background: var(--success-bg);
+
     border-color: rgba(102, 217, 165, 0.13);
 }
 
 .button_type_approve:hover {
     background: rgba(102, 217, 165, 0.23);
     border-color: rgba(102, 217, 165, 0.3);
+
     transform: translateY(-1px);
 }
 
@@ -506,71 +645,134 @@ button:not(.button_type_close):not(.button_type_approve):hover {
 
 .button_type_close:hover {
     color: var(--danger);
+
     background: rgba(255, 130, 149, 0.1);
     border-color: rgba(255, 130, 149, 0.15);
+
+    transform: translateY(-1px);
 }
 
-/* Add task */
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 125px;
+    padding: 25px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.hint::before {
+    content: '✦';
+
+    margin-right: 12px;
+
+    color: var(--accent);
+    font-size: 19px;
+
+    text-shadow: 0 0 12px rgba(155, 138, 255, 0.35);
+}
+
+/* ==============================
+   ADD TASK
+============================== */
 
 .management-container {
     margin-top: 0;
-    padding: 21px;
+    padding: 23px;
+
     background: linear-gradient(
             135deg,
             rgba(155, 138, 255, 0.085),
             rgba(113, 167, 255, 0.035)
     );
+
     border: 1px solid rgba(155, 138, 255, 0.14);
-    border-radius: 16px;
+    border-radius: 17px;
 }
 
 .management-container__heading {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 17px;
+    gap: 13px;
+
+    margin-bottom: 19px;
 }
 
 .management-container__icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 37px;
-    height: 37px;
+
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
+
     color: var(--accent-light);
     background: rgba(155, 138, 255, 0.13);
+
     border: 1px solid rgba(155, 138, 255, 0.15);
-    border-radius: 11px;
-    font-size: 23px;
+    border-radius: 12px;
+
+    font-size: 24px;
+
+    transition:
+            background var(--transition),
+            transform var(--transition);
+}
+
+.management-container:hover .management-container__icon {
+    background: rgba(155, 138, 255, 0.2);
+    transform: rotate(90deg);
 }
 
 .management-container__heading h3 {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .management-container__heading p {
-    margin: 4px 0 0;
+    margin: 5px 0 0;
+
     color: var(--text-secondary);
+
     font-size: 11px;
     line-height: 1.5;
 }
 
+/* Add task form */
+
 .management-form {
     display: flex;
-    gap: 9px;
+    gap: 10px;
+
     margin: 0;
 }
 
 .management-form__input {
     width: 100%;
     min-width: 0;
-    padding: 13px 15px;
+
+    padding: 14px 16px;
+
     color: var(--text-primary);
     background: rgba(8, 11, 20, 0.45);
+
     border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 10px;
+    border-radius: 11px;
+
     font-size: 12px;
+
+    outline: none;
+
     transition:
             border-color var(--transition),
             box-shadow var(--transition),
@@ -586,21 +788,25 @@ button:not(.button_type_close):not(.button_type_approve):hover {
 }
 
 .management-form__input:focus {
-    outline: none;
     background: rgba(8, 11, 20, 0.7);
+
     border-color: var(--accent);
+
     box-shadow: 0 0 0 3px rgba(155, 138, 255, 0.1);
 }
 
 .management-form__button {
     flex-shrink: 0;
     gap: 12px;
-    padding: 0 15px;
+
+    padding: 0 17px;
+
     white-space: nowrap;
 }
 
 .management-form__button-icon {
-    font-size: 16px;
+    font-size: 17px;
+
     transition: transform var(--transition);
 }
 
@@ -608,14 +814,20 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     transform: translate(2px, -2px);
 }
 
+/* ==============================
+   FOOTER
+============================== */
 
 .page-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 25px;
+
+    margin-top: 27px;
+
     color: var(--text-muted);
+
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -624,6 +836,10 @@ button:not(.button_type_close):not(.button_type_approve):hover {
 .footer-star {
     color: var(--accent);
 }
+
+/* ==============================
+   ANIMATIONS
+============================== */
 
 @keyframes page-appear {
     from {
@@ -659,23 +875,27 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 }
 
-/* Responsive layout */
+/* ==============================
+   RESPONSIVE
+============================== */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
+
     .page-wrapper {
-        padding: 20px 12px;
+        padding: 25px 14px;
     }
 
     .container {
-        padding: 24px 17px;
-        border-radius: 20px;
+        padding: 27px 20px;
+        border-radius: 21px;
     }
 
     .header-container {
         align-items: flex-start;
         flex-direction: column;
-        gap: 20px;
-        margin-bottom: 25px;
+        gap: 22px;
+
+        margin-bottom: 27px;
     }
 
     .header__statistics {
@@ -692,19 +912,19 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 
     .filter-form__input label {
-        padding: 9px 10px;
+        padding: 9px 11px;
         font-size: 11px;
     }
 
     .filter-form button {
         margin-left: auto;
-        padding: 9px 10px;
+        padding: 9px 11px;
         font-size: 11px;
     }
 
     .progress-section {
-        padding: 15px;
-        margin-bottom: 25px;
+        padding: 16px;
+        margin-bottom: 27px;
     }
 
     .progress-section__text {
@@ -713,8 +933,8 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 
     .record {
-        gap: 10px;
-        padding: 13px 11px;
+        gap: 11px;
+        padding: 14px 12px;
     }
 
     .record__title span {
@@ -722,17 +942,17 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 
     .record__controls {
-        gap: 4px;
+        gap: 5px;
     }
 
     .button_type_approve,
     .button_type_close {
-        width: 32px;
-        height: 32px;
+        width: 33px;
+        height: 33px;
     }
 
     .management-container {
-        padding: 16px;
+        padding: 17px;
     }
 
     .management-form {
@@ -744,7 +964,7 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 
     .management-form__button {
-        min-height: 43px;
+        min-height: 44px;
         justify-content: center;
     }
 
@@ -756,9 +976,14 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+
     .container {
-        padding: 20px 12px;
+        padding: 22px 13px;
+    }
+
+    .header__text h2 {
+        font-size: 39px;
     }
 
     .filter-form {
@@ -767,6 +992,7 @@ button:not(.button_type_close):not(.button_type_approve):hover {
 
     .filter-form__input label {
         padding: 8px;
+        font-size: 10px;
     }
 
     .filter-form button {
@@ -776,7 +1002,19 @@ button:not(.button_type_close):not(.button_type_approve):hover {
     .progress-section__hint {
         font-size: 10px;
     }
+
+    .statistics-card__number {
+        font-size: 25px;
+    }
+
+    .record {
+        gap: 8px;
+    }
 }
+
+/* ==============================
+   REDUCED MOTION
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
     *,

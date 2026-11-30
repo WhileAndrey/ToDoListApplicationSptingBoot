@@ -53,8 +53,7 @@ public class RecordService {
     }
 
     public void updateRecordStatus(int id, RecordStatus status) {
-        //recordRepository.update(id, status);
-        throw new IllegalStateException();
+        recordRepository.update(id, status);
     }
 
     public void deleteRecord(int id){

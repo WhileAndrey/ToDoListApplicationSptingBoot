@@ -33,7 +33,6 @@ body {
     overflow: hidden;
 }
 
-/* Декоративная полоса сверху */
 .container::before {
     content: '';
     position: absolute;
@@ -44,7 +43,6 @@ body {
     background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
 }
 
-/* Иконка ошибки */
 .title::before {
     content: '⚠';
     display: block;
@@ -100,7 +98,6 @@ body {
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
-/* Анимации */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -121,7 +118,6 @@ body {
     }
 }
 
-/* Адаптивность для мобильных устройств */
 @media (max-width: 480px) {
     .container {
         padding: 40px 24px;
@@ -147,7 +143,6 @@ body {
     }
 }
 
-/* Тёмная тема (опционально) */
 @media (prefers-color-scheme: dark) {
     body {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
