@@ -1,0 +1,150 @@
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar-wrapper {
+    width: 100%;
+    padding: 16px 24px;
+    box-sizing: border-box;
+    background: rgba(19, 24, 39, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* ==============================
+   LEFT / RIGHT MENU
+============================== */
+
+.navbar-container__left-menu,
+.navbar-container__right-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-container__right-menu {
+    margin-left: auto;
+}
+
+/* ==============================
+   NAVIGATION CONTROLS
+============================== */
+
+.navbar-container__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-container__controls-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 17px;
+    border-radius: 11px;
+
+    color: #aab2c8;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    background: transparent;
+    border: 1px solid transparent;
+
+    transition:
+            color 0.2s ease,
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+.navbar-container__controls-link:hover {
+    color: #c2b7ff;
+    background: rgba(155, 138, 255, 0.10);
+    border-color: rgba(155, 138, 255, 0.18);
+    transform: translateY(-1px);
+}
+
+.navbar-container__controls-link:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   USER INFO
+============================== */
+
+.navbar-container__controls-text {
+    color: #8992ac;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ==============================
+   LOGOUT
+============================== */
+
+.navbar-container__right-menu .navbar-container__controls-link {
+    color: #ff8295;
+}
+
+.navbar-container__right-menu .navbar-container__controls-link:hover {
+    color: #ff9cab;
+    background: rgba(255, 130, 149, 0.10);
+    border-color: rgba(255, 130, 149, 0.20);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 650px) {
+    .navbar-wrapper {
+        padding: 12px 14px;
+    }
+
+    .navbar-container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .navbar-container__left-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .navbar-container__right-menu {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    .navbar-container__controls-link {
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar-container__left-menu {
+        gap: 4px;
+    }
+
+    .navbar-container__controls-link {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
