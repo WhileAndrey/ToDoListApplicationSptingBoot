@@ -5,27 +5,32 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.kiselev.entity.RecordStatus;
+import ru.kiselev.entity.User;
 import ru.kiselev.entity.dto.RecordsContainerDto;
 import ru.kiselev.service.RecordService;
+import ru.kiselev.service.UserService;
 
 @Controller
 @RequestMapping("/account")
 public class PrivateAccountController {
 
     private final RecordService recordService;
+    private final UserService userService;
 
     @Autowired
-    public PrivateAccountController(RecordService recordService){
+    public PrivateAccountController(RecordService recordService, UserService userService) {
         this.recordService = recordService;
+        this.userService = userService;
     }
-
 
     @GetMapping
     public String getMainPage(
             Model model,
             @RequestParam(name = "filter", required = false) String filterMode
     ){
+
         RecordsContainerDto container = recordService.findAllRecords(filterMode);
+        model.addAttribute("userName", container.getUsername());
         model.addAttribute("records", container.getRecords());
         model.addAttribute("numberOfDoneRecords", container.getNumberOfDoneRecords());
         model.addAttribute("numberOfActiveRecords", container.getNumberOfActiveRecords());

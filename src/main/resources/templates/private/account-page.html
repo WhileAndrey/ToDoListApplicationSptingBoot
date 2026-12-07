@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ToDo List. Your daily focus</title>
     <link href="/css/private/account-page.css" rel="stylesheet">
+    <link href="/css/fragments/header-fragment.css" rel="stylesheet">
 </head>
 <body>
+<div th:replace="fragments/header-fragment.html :: header-fragment (userName = ${userName})" ></div>
 <div class="page-wrapper">
     <main class="container">
 
@@ -109,28 +111,30 @@
                     </div>
 
                     <div class="record__title">
-                        <span th:text="${record.title}" th:classappend="${record.status.name() == 'DONE' ? 'record__title_strikethrough' : ''}"></span>
+                        <span th:text="${record.title}"
+                              th:classappend="${record.status.name() == 'DONE' ? 'record__title_strikethrough' : ''}"></span>
                     </div>
 
                     <div class="record__controls">
-                            <form th:if="${record.status.name() == 'ACTIVE'}" action="/account/make-record-done" method="post" class="record__controls-form">
-                                <input th:value="${record.id}" type="hidden" name="id"/>
-                                <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter"/>
-                                <button type="submit"
-                                        class="button_type_approve"
-                                        aria-label="Complete Take a shower"
-                                        title="Complete task">
-                                    <svg width="17" height="17"
-                                         viewBox="0 0 24 24"
-                                         aria-hidden="true">
-                                        <path d="M5 12.5L10 17L19 7"
-                                              stroke="currentColor"
-                                              stroke-width="2.5"
-                                              stroke-linecap="round"
-                                              stroke-linejoin="round"></path>
-                                    </svg>
-                                </button>
-                            </form>
+                        <form th:if="${record.status.name() == 'ACTIVE'}" action="/account/make-record-done"
+                              method="post" class="record__controls-form">
+                            <input th:value="${record.id}" type="hidden" name="id"/>
+                            <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter"/>
+                            <button type="submit"
+                                    class="button_type_approve"
+                                    aria-label="Complete Take a shower"
+                                    title="Complete task">
+                                <svg width="17" height="17"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+                                    <path d="M5 12.5L10 17L19 7"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"></path>
+                                </svg>
+                            </button>
+                        </form>
 
                         <form action="/account/delete-record" method="post" class="record__controls-form">
                             <input th:value="${record.id}" type="hidden" name="id"/>

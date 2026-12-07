@@ -51,10 +51,21 @@ public class SecurityConfig {
                         ).permitAll()
 
                         .requestMatchers("/account/**")
-                        .hasAnyRole(UserRole.USER.name(), UserRole.ADMIN.name())
+                        .hasAnyRole(
+                                UserRole.USER.name(),
+                                UserRole.ADMIN.name(),
+                                UserRole.SUPER_ADMIN.name()
+                        )
 
                         .requestMatchers("/admin/**")
-                        .hasRole(UserRole.ADMIN.name())
+                        .hasAnyRole(
+                                UserRole.ADMIN.name(),
+                                UserRole.SUPER_ADMIN.name()
+                        )
+
+                        // Доступ только для SUPER_ADMIN
+                        .requestMatchers("/super-admin/**")
+                        .hasRole(UserRole.SUPER_ADMIN.name())
 
                         .anyRequest().authenticated()
                 )
